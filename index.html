@@ -30,8 +30,9 @@ button:active{transform:scale(.98)}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 button.brass{background:var(--brass);color:#fff}
 button.sm{padding:4px 12px;font-size:.85rem}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-input,select,textarea{font:inherit;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+textarea{resize:none}
 label{display:block;font-size:.85rem;color:var(--mute);margin:12px 0 4px}
 h2{font-size:1.45rem;margin:0 0 6px}
 
@@ -69,7 +70,7 @@ h2{font-size:1.45rem;margin:0 0 6px}
 .cta{background:var(--brass);color:#fff;padding:12px 32px;font-size:1rem;border-radius:999px;text-decoration:none;display:inline-block;font-weight:600}
 .hero svg{width:100%;max-width:360px;justify-self:center}
 
-/* Category Rows (Horizontal Carousel) */
+/* Category Rows */
 .wrap{max-width:1180px;margin:auto;padding:56px 20px 10px}
 .cat-sec{margin-bottom:46px}
 .cat-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
@@ -105,7 +106,7 @@ h2{font-size:1.45rem;margin:0 0 6px}
 .trust-i svg{width:34px;height:34px;color:var(--brass)}
 .trust-i span{font-size:.88rem;font-weight:600;color:var(--ink)}
 
-/* Instagram Luxury Banner */
+/* Instagram Box */
 .ig-box{margin-top:24px;background:linear-gradient(135deg,#1E1712,#2d2219);color:#f3ede2;border-radius:20px;padding:36px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid rgba(210,166,85,.28);box-shadow:var(--sh);position:relative;overflow:hidden}
 .ig-box::before{content:"";position:absolute;top:-60px;left:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(210,166,85,.22),transparent 70%);pointer-events:none}
 .ig-left{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
@@ -132,11 +133,13 @@ footer a:hover{opacity:1;color:var(--brass)}
 .modal.open{display:flex}
 .box{background:var(--card);border-radius:18px;width:min(640px,100%);max-height:90vh;overflow:auto;padding:22px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.g2 .full{grid-column:1/-1}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px}
+.g2 > div{min-width:0}
+.g2 .full{grid-column:1/-1}
 .note{background:var(--bg);border:1px dashed var(--brass);border-radius:12px;padding:10px 14px;font-size:.86rem;color:var(--mute);margin:12px 0}
 .err{color:#c0392b;margin:6px 0;min-height:1.4em;font-size:.9rem}
 .tblw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:500px}
+table{border-collapse:collapse;width:100%;min-width:520px}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:.88rem;vertical-align:top}
 th{color:var(--mute);font-weight:600;font-size:.8rem}
 .tag{font-size:.8rem;color:var(--mute)}
@@ -146,6 +149,8 @@ th{color:var(--mute);font-weight:600;font-size:.8rem}
 /* Admin Panel */
 .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg)}
 .c{background:var(--card);border-radius:16px;padding:22px;box-shadow:var(--sh)}
+.c.click{cursor:pointer;transition:transform .2s,border-color .2s;border:1px solid transparent}
+.c.click:hover{transform:translateY(-2px);border-color:var(--brass)}
 .login .c{width:min(390px,100%);padding:32px}
 .adm{display:grid;grid-template-columns:240px 1fr;min-height:100vh;background:var(--bg)}
 .side{background:var(--card);border-inline-end:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
@@ -156,6 +161,9 @@ th{color:var(--mute);font-weight:600;font-size:.8rem}
 .cnt{background:var(--brass);color:#fff;border-radius:999px;font-size:.72rem;padding:0 8px}
 .pane{padding:30px;max-width:1100px;width:100%}
 .pane h2{margin-bottom:18px}
+.dash-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.dash-hd h2{margin:0}
+.dash-hd select{width:auto;min-width:150px;padding:7px 12px;font-size:.88rem}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
 .stat b{display:block;font-size:1.55rem;margin-top:2px}.stat span{color:var(--mute);font-size:.85rem}
 .pill{font-size:.78rem;padding:2px 10px;border-radius:999px;background:var(--bg);white-space:nowrap}
@@ -239,6 +247,7 @@ body.admin::before,body.login::before{display:none}
 
 <script>
 const fa=n=>Number(n).toLocaleString('fa-IR');
+const faId=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const en=t=>String(t).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const $=s=>document.querySelector(s);
 const BG=['#6b3f22','#1F6F6B','#2f5d3a','#2a2a2a','#8a5a2b','#543828'];
@@ -261,6 +270,7 @@ let S={
     {id:13,code:'KH-403',name:'جا دستمال کاغذی خاتم',cat:'لوازم رومیزی',price:1650000,stock:1,mat:'چوب گردو، استخوان',dim:'۲۵ × ۱۳ × ۸ سانتی‌متر',color:'کرم و قهوه‌ای',desc:'طرح هندسی منظم با لبه برنجی.'}
   ],
   cart:[],wish:[],orders:[],ono:1001,nid:14,view:'shop',atab:'dash',deposit:false,
+  dRange:'all',prodFilter:'all',
   reqs:[{no:5001,pid:4,name:'مریم احمدی',phone:'09120000000',color:'سبز تیره',shape:'کمی بزرگ‌تر از نمونه',notes:'برای هدیه عروسی',st:'pending'}],
   rno:5002
 };
@@ -323,7 +333,7 @@ function openSupport(){
     <a class="sup-i" href="https://wa.me/989120000000" target="_blank" rel="noopener"><span>گفتگو در واتساپ</span><span>پاسخ‌گویی سریع</span></a>
     <a class="sup-i" href="#instagram" onclick="closeM();document.getElementById('ig').scrollIntoView({behavior:'smooth'})"><span>دایرکت اینستاگرام</span><span>@your_instagram</span></a>
   </div>
-  <div class="note">ساعت پاسخ‌گویی: همه‌روزه از ۹ صبح تا ۹ شب (اطلاعات تماس نمایشی است و بعداً قابل جایگزینی است).</div>
+  <div class="note">ساعت پاسخ‌گویی: همه‌روزه از ۹ صبح تا ۹ شب (اطلاعات تماس نمایشی است).</div>
   <button class="ghost" onclick="closeM()">بستن</button>`);
 }
 function slide(id,dir){const el=document.getElementById(id);if(el)el.scrollBy({left:dir*290,behavior:'smooth'})}
@@ -360,7 +370,6 @@ function shop(){
     }).join('')}
   </div>
 
-  <!-- Trust Badges Box (5 items, no test period) -->
   <div class="wrap" style="padding-top:10px">
     <div class="trust">
       <div class="trust-i">
@@ -385,7 +394,6 @@ function shop(){
       </div>
     </div>
 
-    <!-- Instagram Luxury Box (Placeholder ready for client ID) -->
     <div class="ig-box" id="ig">
       <div class="ig-left">
         <div class="ig-ic">
@@ -400,7 +408,6 @@ function shop(){
     </div>
   </div>
 
-  <!-- FAQ -->
   <div class="wrap" style="max-width:820px;padding-top:46px">
     <h2 style="margin-bottom:16px">سوالات متداول</h2>
     <details><summary>خاتم‌سرا چیست؟</summary><p>خاتم‌سرا خانه‌ی هنر اصیل و دست‌ساز ایرانی است؛ جایی که تکه‌های کوچک چوب، استخوان و فلز در دستان استادکاران با حوصله، ذوق و دقت در کنار هم می‌نشینند تا یک اثر ماندگار و یکتا خلق کنند. هر قطعه در خاتم‌سرا، فقط یک کالا نیست، بلکه بخشی از تاریخ، هنر و زیبایی است که برای خانه‌ی شما یا به عنوان هدیه‌ای خاص ساخته شده است.</p></details>
@@ -439,9 +446,9 @@ function openCart(){
 function pay(){
   const g=k=>$('#'+k).value.trim();
   if(!g('fn')||!/^0?9\d{9}$/.test(en(g('fp')))||!g('fa')){$('#err').textContent='نام، موبایل معتبر و آدرس را وارد کنید.';return}
-  const o={no:S.ono++,name:g('fn'),phone:g('fp'),items:S.cart.map(c=>P(c.id).name+(c.qty>1?' × '+fa(c.qty):'')),sum:total(),paid:total(),st:'پرداخت شد'};
+  const o={no:S.ono++,name:g('fn'),phone:g('fp'),items:S.cart.map(c=>P(c.id).name+(c.qty>1?' × '+fa(c.qty):'')),sum:total(),paid:total(),st:'پرداخت شد',posted:false,postCode:'',ts:Date.now()};
   S.cart.forEach(c=>P(c.id).stock-=c.qty);S.orders.unshift(o);S.cart=[];render();
-  show(`<h2>سفارش ثبت شد</h2><p>کد پیگیری: <b>${fa(o.no)}</b><br>وضعیت را با این کد از بخش «پیگیری» ببینید.</p><button onclick="closeM()">بستن</button>`);
+  show(`<h2>سفارش ثبت شد</h2><p>کد پیگیری: <b>${faId(o.no)}</b><br>وضعیت را با این کد از بخش «پیگیری» ببینید.</p><button onclick="closeM()">بستن</button>`);
 }
 
 /* ---------- Custom Requests ---------- */
@@ -456,25 +463,30 @@ function sendReq(id){
   const g=k=>$('#'+k).value.trim();
   if(!g('rn')||!/^0?9\d{9}$/.test(en(g('rp')))||!(g('rc')||g('rs'))){$('#err').textContent='نام، موبایل معتبر و حداقل رنگ یا شکل را وارد کنید.';return}
   const r={no:S.rno++,pid:id,name:g('rn'),phone:g('rp'),color:g('rc'),shape:g('rs'),notes:g('rt'),st:'pending'};S.reqs.unshift(r);
-  show(`<h2>درخواست شما ارسال شد</h2><p>کد پیگیری: <b>${fa(r.no)}</b><br>این کد را نگه دارید. بعد از بررسی مدیر، نتیجه را با همین کد از بخش «پیگیری» می‌بینید.</p><div class="note">${DISC}</div><button onclick="closeM()">بستن</button>`);
+  show(`<h2>درخواست شما ارسال شد</h2><p>کد پیگیری: <b>${faId(r.no)}</b><br>این کد را نگه دارید. بعد از بررسی مدیر، نتیجه را با همین کد از بخش «پیگیری» می‌بینید.</p><div class="note">${DISC}</div><button onclick="closeM()">بستن</button>`);
 }
 function openTrack(msg){show(`<h2>پیگیری درخواست یا سفارش</h2>${field('tc','کد پیگیری')}<p class="err" id="err">${msg||''}</p><div class="row"><button onclick="track()">نمایش وضعیت</button><button class="ghost" onclick="closeM()">بستن</button></div>`)}
 const ST={pending:'در انتظار بررسی مدیر',approved:'تایید شد',rejected:'امکان ساخت وجود ندارد',ordered:'سفارش ثبت شد'};
 function track(){
   const n=Number(en($('#tc').value)),r=S.reqs.find(x=>x.no===n),o=S.orders.find(x=>x.no===n);
-  if(o)return show(`<h2>سفارش ${fa(o.no)}</h2><p>وضعیت: <b>${o.st}</b><br>مبلغ کل: ${fa(o.sum)} تومان${o.paid<o.sum?`<br>پرداخت‌شده: ${fa(o.paid)} · باقی‌مانده: ${fa(o.sum-o.paid)} (هنگام ارسال)`:''}</p><button onclick="closeM()">بستن</button>`);
+  if(o){
+    const postInfo=o.posted
+      ? `<div class="note" style="border-color:var(--teal);color:var(--ink)">وضعیت ارسال پستی: <b style="color:var(--teal)">تحویل به پست داده شد</b>${o.postCode?`<br>کد رهگیری پست: <b dir="ltr" style="letter-spacing:1px">${o.postCode}</b>`:''}</div>`
+      : `<div class="note">وضعیت ارسال پستی: هنوز به دست پست داده نشده است.</div>`;
+    return show(`<h2>سفارش ${faId(o.no)}</h2><p>وضعیت سفارش: <b>${o.st}</b><br>مبلغ کل: ${fa(o.sum)} تومان${o.paid<o.sum?`<br>پرداخت‌شده: ${fa(o.paid)} · باقی‌مانده: ${fa(o.sum-o.paid)} (هنگام ارسال)`:''}</p>${postInfo}<button onclick="closeM()">بستن</button>`);
+  }
   if(!r)return openTrack('کدی با این شماره پیدا نشد.');
   const p=P(r.pid);let b='';
   if(r.st==='pending')b='<p>درخواست شما رسیده و مدیر در حال بررسی است. لطفاً منتظر بمانید.</p>';
   if(r.st==='rejected')b=`<p>${r.msg||'متاسفانه ساخت این سفارش ممکن نیست.'}</p>`;
   if(r.st==='approved')b=`<p>مدیر ساخت را تایید کرد.<br>زمان ساخت: <b>${fa(r.days)} روز</b><br>مبلغ: <b>${fa(r.price)} تومان</b>${r.msg?`<br>پیام مدیر: ${r.msg}`:''}</p><div class="note">${DISC}</div><p>${S.deposit?'پرداخت: ۵۰٪ الان و ۵۰٪ هنگام ارسال.':'پرداخت: کامل، همین الان.'}</p><button class="brass" onclick="buildOrder(${r.no})">ثبت سفارش و پرداخت (نمایشی)</button>`;
   if(r.st==='ordered')b='<p>برای این درخواست سفارش ثبت شده است.</p>';
-  show(`<h2>درخواست ${fa(r.no)}</h2><div class="tag">${p?p.name:''} · ${r.color||''} ${r.shape||''}</div><p>وضعیت: <b>${ST[r.st]}</b></p>${b}<div class="row"><button class="ghost" onclick="closeM()">بستن</button></div>`);
+  show(`<h2>درخواست ${faId(r.no)}</h2><div class="tag">${p?p.name:''} · ${r.color||''} ${r.shape||''}</div><p>وضعیت: <b>${ST[r.st]}</b></p>${b}<div class="row"><button class="ghost" onclick="closeM()">بستن</button></div>`);
 }
 function buildOrder(no){
   const r=S.reqs.find(x=>x.no===no),p=P(r.pid),paid=S.deposit?Math.round(r.price/2):r.price,n=S.ono++;
-  S.orders.unshift({no:n,name:r.name,phone:r.phone,items:[(p?p.name:'محصول')+' (ساخت سفارشی)'],sum:r.price,paid,st:'در حال ساخت'});r.st='ordered';render();
-  show(`<h2>سفارش ثبت شد</h2><p>کد سفارش: <b>${fa(n)}</b><br>پرداخت‌شده: ${fa(paid)} تومان</p><div class="note">${DISC}</div><button onclick="closeM()">بستن</button>`);
+  S.orders.unshift({no:n,name:r.name,phone:r.phone,items:[(p?p.name:'محصول')+' (ساخت سفارشی)'],sum:r.price,paid,st:'در حال ساخت',posted:false,postCode:'',ts:Date.now()});r.st='ordered';render();
+  show(`<h2>سفارش ثبت شد</h2><p>کد سفارش: <b>${faId(n)}</b><br>پرداخت‌شده: ${fa(paid)} تومان</p><div class="note">${DISC}</div><button onclick="closeM()">بستن</button>`);
 }
 
 /* ---------- Admin ---------- */
@@ -490,19 +502,43 @@ const pill=s=>`<span class="pill ${s==='pending'?'w':s==='rejected'?'r':'g'}">${
 function admin(){
   const T=[['dash','داشبورد'],['reqs','درخواست‌های ساخت'],['prod','مدیریت محصولات'],['ord','سفارش‌ها'],['set','تنظیمات']];
   const pend=S.reqs.filter(r=>r.st==='pending').length;
-  return `<div class="adm"><aside class="side"><div class="logo">خاتم‌سرا</div>${T.map(([k,l])=>`<button class="${S.atab===k?'on':''}" onclick="S.atab='${k}';render()">${l}${k==='reqs'&&pend?`<span class="cnt">${fa(pend)}</span>`:''}</button>`).join('')}<div class="sp"></div><button onclick="go('shop')">مشاهده سایت</button><button onclick="go('login')">خروج</button></aside>
+  return `<div class="adm"><aside class="side"><div class="logo">خاتم‌سرا</div>${T.map(([k,l])=>`<button class="${S.atab===k?'on':''}" onclick="S.atab='${k}';${k==='prod'?"S.prodFilter='all';":''}render()">${l}${k==='reqs'&&pend?`<span class="cnt">${faId(pend)}</span>`:''}</button>`).join('')}<div class="sp"></div><button onclick="go('shop')">مشاهده سایت</button><button onclick="go('login')">خروج</button></aside>
   <div class="pane">${{dash,reqs,prod,ord,set}[S.atab]()}</div></div>`;
 }
-function dash(){
-  const rev=S.orders.reduce((a,o)=>a+o.paid,0),pend=S.reqs.filter(r=>r.st==='pending').length;
-  return `<h2>داشبورد</h2><div class="stat"><div class="c"><span>درخواست در انتظار</span><b>${fa(pend)}</b></div><div class="c"><span>تعداد سفارش</span><b>${fa(S.orders.length)}</b></div><div class="c"><span>مجموع دریافتی (تومان)</span><b>${fa(rev)}</b></div><div class="c"><span>محصولات ناموجود</span><b>${fa(S.products.filter(p=>!p.stock).length)}</b></div></div>
-  <div class="c"><h3 style="margin-top:0">آخرین سفارش‌ها</h3>${S.orders.length?`<div class="tblw"><table><tr><th>کد</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th></tr>${S.orders.slice(0,5).map(o=>`<tr><td>${fa(o.no)}</td><td>${o.name}</td><td>${fa(o.sum)}</td><td>${o.st}</td></tr>`).join('')}</table></div>`:'<p class="tag">هنوز سفارشی ثبت نشده. از سایت یک خرید نمایشی انجام دهید.</p>'}</div>`;
+function filterOrdersByRange(range){
+  const now=Date.now(), day=86400000;
+  if(range==='today'){const d=new Date();d.setHours(0,0,0,0);return S.orders.filter(o=>o.ts>=d.getTime())}
+  if(range==='7d') return S.orders.filter(o=>o.ts>=now-7*day);
+  if(range==='30d') return S.orders.filter(o=>o.ts>=now-30*day);
+  return S.orders;
 }
-function reqs(){return `<h2>درخواست‌های ساخت</h2><div class="c">${S.reqs.length?`<div class="tblw"><table><tr><th>کد</th><th>مشتری</th><th>محصول</th><th>خواسته مشتری</th><th>وضعیت</th><th></th></tr>${S.reqs.map(r=>`<tr><td>${fa(r.no)}</td><td>${r.name}<div class="tag">${r.phone}</div></td><td>${P(r.pid)?P(r.pid).name:'-'}</td><td>رنگ: ${r.color||'-'}<br>شکل: ${r.shape||'-'}</td><td>${pill(r.st)}</td><td>${r.st==='pending'?`<button class="sm brass" onclick="replyForm(${r.no})">پاسخ</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="tag">درخواستی نیست.</p>'}</div>`}
+function dash(){
+  const fOrders=filterOrdersByRange(S.dRange);
+  const rev=fOrders.reduce((a,o)=>a+o.paid,0);
+  const pend=S.reqs.filter(r=>r.st==='pending').length;
+  const oos=S.products.filter(p=>!p.stock).length;
+  return `<div class="dash-hd">
+    <h2>داشبورد</h2>
+    <select onchange="S.dRange=this.value;render()" aria-label="فیلتر زمانی">
+      <option value="all" ${S.dRange==='all'?'selected':''}>همه زمان‌ها</option>
+      <option value="today" ${S.dRange==='today'?'selected':''}>امروز</option>
+      <option value="7d" ${S.dRange==='7d'?'selected':''}>۷ روز گذشته</option>
+      <option value="30d" ${S.dRange==='30d'?'selected':''}>۳۰ روز گذشته</option>
+    </select>
+  </div>
+  <div class="stat">
+    <div class="c"><span>درخواست در انتظار</span><b>${fa(pend)}</b></div>
+    <div class="c"><span>تعداد سفارش</span><b>${fa(fOrders.length)}</b></div>
+    <div class="c"><span>مجموع دریافتی (تومان)</span><b>${fa(rev)}</b></div>
+    <div class="c click" onclick="S.atab='prod';S.prodFilter='oos';render()" title="مشاهده و ویرایش محصولات ناموجود"><span>محصولات ناموجود</span><b>${fa(oos)}</b></div>
+  </div>
+  <div class="c"><h3 style="margin-top:0">آخرین سفارش‌ها</h3>${fOrders.length?`<div class="tblw"><table><tr><th>کد</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>پست</th></tr>${fOrders.slice(0,5).map(o=>`<tr><td>${faId(o.no)}</td><td>${o.name}</td><td>${fa(o.sum)}</td><td>${o.st}</td><td>${o.posted?'<span class="pill g">ارسال شده</span>':'<span class="pill w">ارسال نشده</span>'}</td></tr>`).join('')}</table></div>`:'<p class="tag">در این بازه زمانی سفارشی ثبت نشده است.</p>'}</div>`;
+}
+function reqs(){return `<h2>درخواست‌های ساخت</h2><div class="c">${S.reqs.length?`<div class="tblw"><table><tr><th>کد</th><th>مشتری</th><th>محصول</th><th>خواسته مشتری</th><th>وضعیت</th><th></th></tr>${S.reqs.map(r=>`<tr><td>${faId(r.no)}</td><td>${r.name}<div class="tag">${r.phone}</div></td><td>${P(r.pid)?P(r.pid).name:'-'}</td><td>رنگ: ${r.color||'-'}<br>شکل: ${r.shape||'-'}</td><td>${pill(r.st)}</td><td>${r.st==='pending'?`<button class="sm brass" onclick="replyForm(${r.no})">پاسخ</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="tag">درخواستی نیست.</p>'}</div>`}
 function replyForm(no){
   const r=S.reqs.find(x=>x.no===no),p=P(r.pid);
-  show(`<h2>پاسخ به درخواست ${fa(no)}</h2><div class="note" style="margin-top:0">${r.name} · ${p?p.name:''}<br>رنگ: ${r.color||'-'} · شکل: ${r.shape||'-'}<br>${r.notes||''}</div>
-  <div class="g2">${field('d','مدت ساخت (روز)')}${field('m','مبلغ (تومان)','',p?p.price:'')}<div class="full"><label for="t">پیام برای مشتری</label><textarea id="t" rows="3"></textarea></div></div><p class="err" id="err"></p>
+  show(`<h2>پاسخ به درخواست ${faId(no)}</h2><div class="note" style="margin-top:0">${r.name} · ${p?p.name:''}<br>رنگ: ${r.color||'-'} · شکل: ${r.shape||'-'}<br>${r.notes||''}</div>
+  <div class="g2"><div>${field('d','مدت ساخت (روز)')}</div><div>${field('m','مبلغ (تومان)','',p?p.price:'')}</div><div class="full"><label for="t">پیام برای مشتری</label><textarea id="t" rows="3"></textarea></div></div><p class="err" id="err"></p>
   <div class="row"><button class="brass" onclick="ans(${no},1)">تایید و ارسال پاسخ</button><button class="ghost" onclick="ans(${no},0)">رد درخواست</button><button class="ghost" onclick="closeM()">بستن</button></div>`);
 }
 function ans(no,ok){
@@ -510,7 +546,17 @@ function ans(no,ok){
   if(ok){const d=Number(en($('#d').value)),pr=Number(en($('#m').value));if(!d||!pr){$('#err').textContent='مدت و مبلغ را وارد کنید.';return}r.days=d;r.price=pr;r.st='approved'}else r.st='rejected';
   r.msg=$('#t').value.trim();closeM();render();
 }
-function prod(){return `<div class="row" style="justify-content:space-between;margin-top:0"><h2 style="margin:0">مدیریت محصولات</h2><button class="brass" onclick="prodForm(0)">افزودن محصول</button></div><div class="c"><div class="tblw"><table><tr><th>کد</th><th>نام</th><th>دسته</th><th>قیمت (تومان)</th><th>موجودی</th><th></th></tr>${S.products.map(p=>`<tr><td>${p.code}</td><td>${p.name}</td><td>${p.cat}</td><td>${fa(p.price)}</td><td>${p.stock?fa(p.stock):'<span class="pill r">ناموجود</span>'}</td><td style="white-space:nowrap"><button class="ghost sm" onclick="prodForm(${p.id})">ویرایش</button> <button class="ghost sm" onclick="askDel(${p.id})">حذف</button></td></tr>`).join('')}</table></div></div>`}
+function prod(){
+  const list=S.prodFilter==='oos'?S.products.filter(p=>!p.stock):S.products;
+  return `<div class="row" style="justify-content:space-between;margin-top:0">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">${S.prodFilter==='oos'?'محصولات ناموجود':'مدیریت محصولات'}</h2>
+      ${S.prodFilter==='oos'?`<button class="ghost sm" onclick="S.prodFilter='all';render()">نمایش همه محصولات</button>`:`<button class="ghost sm" onclick="S.prodFilter='oos';render()">فقط ناموجودها</button>`}
+    </div>
+    <button class="brass" onclick="prodForm(0)">افزودن محصول</button>
+  </div>
+  <div class="c">${list.length?`<div class="tblw"><table><tr><th>کد</th><th>نام</th><th>دسته</th><th>قیمت (تومان)</th><th>موجودی</th><th></th></tr>${list.map(p=>`<tr><td>${p.code}</td><td>${p.name}</td><td>${p.cat}</td><td>${fa(p.price)}</td><td>${p.stock?fa(p.stock):'<span class="pill r">ناموجود</span>'}</td><td style="white-space:nowrap"><button class="ghost sm" onclick="prodForm(${p.id})">ویرایش</button> <button class="ghost sm" onclick="askDel(${p.id})">حذف</button></td></tr>`).join('')}</table></div>`:'<p class="tag">محصولی در این بخش وجود ندارد.</p>'}</div>`;
+}
 let IMG=null;
 function prodForm(id){
   const p=id?P(id):{code:'KH-'+(400+S.nid),cat:'جاشیرینی',stock:1};IMG=p.img||null;
@@ -529,7 +575,17 @@ function saveP(id){
   if(id)Object.assign(P(id),d);else S.products.push({id:S.nid++,...d});closeM();render();
 }
 function askDel(id){show(`<h2>حذف محصول</h2><p>«${P(id).name}» حذف شود؟</p><div class="row"><button onclick="S.products=S.products.filter(x=>x.id!==${id});S.cart=S.cart.filter(c=>c.id!==${id});S.wish=S.wish.filter(w=>w!==${id});closeM();render()">حذف</button><button class="ghost" onclick="closeM()">انصراف</button></div>`)}
-function ord(){return `<h2>سفارش‌ها</h2><div class="c">${S.orders.length?`<div class="tblw"><table><tr><th>کد</th><th>مشتری</th><th>اقلام</th><th>مبلغ / پرداختی</th><th>وضعیت</th></tr>${S.orders.map(o=>`<tr><td>${fa(o.no)}</td><td>${o.name}<div class="tag">${o.phone}</div></td><td>${o.items.join('، ')}</td><td>${fa(o.sum)}<div class="tag">پرداخت‌شده ${fa(o.paid)}</div></td><td><select style="min-width:130px" onchange="S.orders.find(x=>x.no===${o.no}).st=this.value">${['پرداخت شد','در حال ساخت','ارسال شد','تحویل شد'].map(s=>`<option ${s===o.st?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`:'<p class="tag">هنوز سفارشی ثبت نشده.</p>'}</div>`}
+function togglePosted(no,val){
+  const o=S.orders.find(x=>x.no===no);
+  if(o){o.posted=val==='1';if(!o.posted)o.postCode='';render()}
+}
+function savePostCode(no,val){
+  const o=S.orders.find(x=>x.no===no);
+  if(o) o.postCode=val.trim();
+}
+function ord(){
+  return `<h2>سفارش‌ها</h2><div class="c">${S.orders.length?`<div class="tblw"><table><tr><th>کد</th><th>مشتری</th><th>اقلام</th><th>مبلغ / پرداختی</th><th>وضعیت</th><th>ارسال پستی</th></tr>${S.orders.map(o=>`<tr><td>${faId(o.no)}</td><td>${o.name}<div class="tag">${o.phone}</div></td><td>${o.items.join('، ')}</td><td>${fa(o.sum)}<div class="tag">پرداخت‌شده ${fa(o.paid)}</div></td><td><select style="min-width:120px" onchange="S.orders.find(x=>x.no===${o.no}).st=this.value">${['پرداخت شد','در حال ساخت','ارسال شد','تحویل شد'].map(s=>`<option ${s===o.st?'selected':''}>${s}</option>`).join('')}</select></td><td style="min-width:170px"><select onchange="togglePosted(${o.no},this.value)" style="margin-bottom:6px"><option value="0" ${o.posted?'':'selected'}>تحویل پست نشده</option><option value="1" ${o.posted?'selected':''}>تحویل به پست شد</option></select>${o.posted?`<input placeholder="کد رهگیری پست..." value="${o.postCode||''}" oninput="savePostCode(${o.no},this.value)" style="padding:6px 10px;font-size:.82rem" dir="ltr">`:''}</td></tr>`).join('')}</table></div>`:'<p class="tag">هنوز سفارشی ثبت نشده.</p>'}</div>`;
+}
 function set(){return `<h2>تنظیمات</h2><div class="c" style="max-width:520px"><label for="dp">نحوه پرداخت سفارش ساخت</label><select id="dp" onchange="S.deposit=this.value==='1'"><option value="0" ${S.deposit?'':'selected'}>پرداخت کامل هنگام سفارش</option><option value="1" ${S.deposit?'selected':''}>۵۰٪ بیعانه، ۵۰٪ هنگام ارسال</option></select><div class="note">این تنظیم روی سفارش‌های ساخت سفارشی اثر می‌گذارد.</div></div>`}
 
 render();
